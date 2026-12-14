@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Image Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .provider-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .loading.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="position-relative">
+        <h1 class="text-center mb-4">🎨 AI Image Generator</h1>
+        <div class="provider-badge" th:text="${currentProvider}">openai</div>
+    </div>
+
+    <div class="alert alert-info" th:if="${!isImageEnabled}">
+        ⚠️ Image generation is currently disabled.
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" id="imageForm">
+                <div class="mb-3">
+                    <label class="form-label">Prompt:</label>
+                    <input type="text" name="prompt" class="form-control"
+                           th:value="${prompt}" placeholder="Describe the image you want..." required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" th:disabled="${!isImageEnabled}">
+                    Generate Image
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2">Generating your image...</p>
+            </div>
+
+            <div th:if="${imageData}" class="mt-4 text-center">
+                <hr>
+                <h4>Generated Image:</h4>
+                <img th:src="${imageData}" class="img-fluid rounded shadow"
+                     style="max-height: 600px;">
+                <p class="mt-2 text-muted" th:text="${prompt}"></p>
+            </div>
+
+            <div th:if="${error}" class="alert alert-danger mt-4">
+                ❌ <span th:text="${error}"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('imageForm').addEventListener('submit', function() {
+        document.getElementById('loading').classList.add('active');
+    });
+</script>
+</body>
+</html>

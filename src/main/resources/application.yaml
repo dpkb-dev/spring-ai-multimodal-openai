@@ -1,0 +1,29 @@
+# Chat, travel guide, image and text-to-speech go to OpenAI. The key comes from the OPENAI_API_KEY env variable.
+spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      base-url: https://api.openai.com
+      chat:
+        completions-path: /v1/chat/completions
+        options:
+          model: gpt-4o-mini
+          temperature: 0.5
+          max-tokens: 1000
+      image:
+        options:
+          model: gpt-image-2
+      audio:
+        speech:
+          options:
+            model: gpt-4o-mini-tts
+
+server:
+  port: 8080
+
+app:
+  ai:
+    image:
+      enabled: true
+      # 'openai' creates the ImageModel bean (Hugging Face was removed: SDXL returned 410 Gone on 2026-12-12)
+      provider: openai
